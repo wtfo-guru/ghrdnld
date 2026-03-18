@@ -1,0 +1,43 @@
+[project]
+name = "ghrdnld"
+version = "0.1.0-dev0"
+description = "Utility to download and manage GitHub releases"
+authors = [
+    {name = "Quien Sabe",email = "qs5579@mail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.11,<4.0"
+dependencies = [
+    "pyyaml (>=6.0.3,<7.0.0)",
+    "click (>=8.3.1,<9.0.0)",
+    "loguru (>=0.7.3,<0.8.0)"
+]
+[project.urls]
+repository = "https://github.com/wtfo-guru/ghrdnld"
+
+[project.scripts]
+gh-latest = "ghrdnld.latest:main"
+
+[tool.poetry]
+packages = [{include = "ghrdnld", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "ruff (>=0.15.6,<0.16.0)",
+    "mypy (>=1.19.1,<2.0.0)",
+    "flake8 (>=7.3.0,<8.0.0)",
+    "coverage (>=7.13.5,<8.0.0)",
+    "isort (>=8.0.1,<9.0.0)",
+    "black (>=26.3.1,<27.0.0)",
+    "types-pyyaml (>=6.0.12.20250915,<7.0.0.0)"
+]
+
+[tool.black]
+target-version = ["py311", "py312", "py313"]
+
+[tool.nitpick]
+style = "github://qs5779/devtools/nitpick/nitpick-wtf-style.toml"
