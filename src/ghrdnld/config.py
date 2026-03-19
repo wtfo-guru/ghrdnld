@@ -8,7 +8,7 @@ from typing import NotRequired, Optional, TypedDict
 import yaml
 from loguru import logger
 
-from ghrdnld.constants import PathSpec
+from ghrdnld.constants import HOME_DIR, PathSpec
 from ghrdnld.errors import raise_file_not_executable_if
 from ghrdnld.product import Product
 
@@ -16,8 +16,10 @@ DEFAULT_CONFIG_FILE = Path.home() / ".config" / "ghrdnld" / "config.yaml"
 
 
 class Configuration(TypedDict):
-    gh_path: NotRequired[str]
     products: list[Product]
+    gh_path: NotRequired[str]
+    cache_dir_path: NotRequired[str]
+    log_file_path: NotRequired[str]
 
 
 class Options(TypedDict):
@@ -53,6 +55,9 @@ class Config:
             self._load_config(DEFAULT_CONFIG_FILE)
         else:
             self._load_config(cfg_fn)
+        if log_fn is None:
+            if "log_file_path" in self._config:
+                log_fn = self._config["log_file_path"]
         self._init_logging(log_fn)
         self._ensure_requirements()
 
@@ -103,4 +108,3 @@ class Config:
                 self._config = yaml.safe_load(fn)
         else:
             logger.warning(f"Configuration file {cfg_path} not found")
-

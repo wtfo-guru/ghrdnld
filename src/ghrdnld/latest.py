@@ -19,7 +19,7 @@ CONTEXT_SETTINGS = MappingProxyType({"help_option_names": ["-h", "--help"]})
 def _process_products(config: Config) -> int:
     """Process the configured products."""
     for product in config.products():
-        handler = ProductHandler(product)
+        handler = ProductHandler(product, config)
         handler.process()
     return 0
 

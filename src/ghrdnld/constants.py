@@ -12,3 +12,4 @@ else:
 PathSpec = str | Path | BasePathLike
 
 VERSION = "0.1.0-dev0"
+HOME_DIR = Path.home()
