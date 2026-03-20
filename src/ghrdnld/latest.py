@@ -19,8 +19,8 @@ CONTEXT_SETTINGS = MappingProxyType({"help_option_names": ["-h", "--help"]})
 def _process_products(config: Config) -> int:
     """Process the configured products."""
     for product in config.products():
-        handler = ProductHandler(product, config)
-        handler.process()
+        ph = ProductHandler(product, config)
+        ph.process()
     return 0
 
 
@@ -36,6 +36,12 @@ def _process_products(config: Config) -> int:
     "-d",
     default=Config.options["debug"],
     help="Specify debug flag",
+)
+@click.option(
+    "--download-only/--no-download-only",
+    "-D",
+    default=Config.options["download_only"],
+    help="Specify download only flag",
 )
 @click.option("--log", "-l", required=False, help="Specify log file (default: stdout)")
 @click.option(
@@ -54,16 +60,19 @@ def _process_products(config: Config) -> int:
     help="Specify verbose flag",
 )
 @click.version_option(VERSION)
-def main(
+def main(  # noqa: WPS211, WPS216
     config: Optional[str],
     debug: bool,
+    download_only: bool,
     log: Optional[str],
     noop: bool,
     quiet: bool,
     verbose: bool,
 ) -> int:
     """Main function for latest command."""
-    return _process_products(Config(config, debug, log, noop, quiet, verbose))
+    return _process_products(
+        Config(config, debug, download_only, log, noop, quiet, verbose)
+    )
 
 
 if __name__ == "__main__":

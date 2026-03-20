@@ -20,15 +20,17 @@ PROCESS_HELP = """Usage: main [OPTIONS]
   Main function for latest command.
 
 Options:
-  -c, --config TEXT           Specify config file (default:
-                              ~/.config/ghrdnld/config.yaml)
-  -d, --debug / --no-debug    Specify debug flag
-  -l, --log TEXT              Specify log file (default: stdout)
-  -n, --noop / --no-noop      Specify noop flag
-  -q, --quiet / --no-quiet    Specify quiet flag
-  -v, --verbose / --no-debug  Specify verbose flag
-  --version                   Show the version and exit.
-  -h, --help                  Show this message and exit.
+  -c, --config TEXT               Specify config file (default:
+                                  ~/.config/ghrdnld/config.yaml)
+  -d, --debug / --no-debug        Specify debug flag
+  -D, --download-only / --no-download-only
+                                  Specify download only flag
+  -l, --log TEXT                  Specify log file (default: stdout)
+  -n, --noop / --no-noop          Specify noop flag
+  -q, --quiet / --no-quiet        Specify quiet flag
+  -v, --verbose / --no-debug      Specify verbose flag
+  --version                       Show the version and exit.
+  -h, --help                      Show this message and exit.
 """
 
 
